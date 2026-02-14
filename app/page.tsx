@@ -23,10 +23,10 @@ export default function Home() {
         <ForDriversSection />
         <ForCarriersSection />
         <DashboardPreviewSection />
-        <PricingSection />
+        {/* <PricingSection /> */}
         <FAQSection />
         <ContactSection />
-        <DownloadSection />
+        {/* <DownloadSection /> */}
       </main>
       <Footer />
     </ClientProviders>

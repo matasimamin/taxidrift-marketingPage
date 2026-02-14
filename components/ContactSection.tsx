@@ -1,48 +1,79 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { Send, CheckCircle, AlertCircle } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Checkbox } from '@/components/ui/checkbox';
+import { useState } from "react";
+import { Send, CheckCircle, AlertCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
+} from "@/components/ui/select";
 
-type FormStatus = 'idle' | 'success' | 'error';
+type FormStatus = "idle" | "success" | "error";
+
+const createInitialFormState = () => ({
+  name: "",
+  company: "",
+  email: "",
+  phone: "",
+  subject: "",
+  message: "",
+  consent: false,
+});
 
 export function ContactSection() {
-  const [formStatus, setFormStatus] = useState<FormStatus>('idle');
+  const [formStatus, setFormStatus] = useState<FormStatus>("idle");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    company: '',
-    email: '',
-    phone: '',
-    subject: '',
-    message: '',
-    consent: false,
-  });
+  const [errorMessage, setErrorMessage] = useState("Ett fel uppstod. Försök igen senare.");
+  const [formData, setFormData] = useState(createInitialFormState());
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormStatus("idle");
+    setErrorMessage("Ett fel uppstod. Försök igen senare.");
     setIsSubmitting(true);
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          company: formData.company,
+          email: formData.email,
+          phone: formData.phone,
+          subject: formData.subject,
+          message: formData.message,
+        }),
+      });
 
-    // For demo purposes, always succeed
-    setFormStatus('success');
-    setIsSubmitting(false);
+      if (!response.ok) {
+        const payload = await response.json().catch(() => null);
+        if (payload?.error) {
+          setErrorMessage(payload.error);
+        }
+        throw new Error("Request failed");
+      }
+
+      setFormStatus("success");
+      setFormData(createInitialFormState());
+    } catch (error) {
+      console.error("Failed to submit contact form", error);
+      setFormStatus("error");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     setFormData((prev) => ({
       ...prev,
@@ -50,7 +81,7 @@ export function ContactSection() {
     }));
   };
 
-  if (formStatus === 'success') {
+  if (formStatus === "success") {
     return (
       <section id="kontakt" className="section-padding">
         <div className="section-container">
@@ -62,10 +93,10 @@ export function ContactSection() {
               Tack för ditt meddelande!
             </h2>
             <p className="text-lg text-muted-foreground mb-8">
-              Vi har tagit emot ditt meddelande och återkommer så snart vi kan, 
+              Vi har tagit emot ditt meddelande och återkommer så snart vi kan,
               vanligtvis inom 24 timmar.
             </p>
-            <Button onClick={() => setFormStatus('idle')}>
+            <Button onClick={() => setFormStatus("idle")}>
               Skicka ett nytt meddelande
             </Button>
           </div>
@@ -85,8 +116,8 @@ export function ContactSection() {
               Har du frågor? Vi hjälper dig gärna!
             </h2>
             <p className="text-lg text-muted-foreground mb-8">
-              Oavsett om du vill boka en demo, få en offert eller har frågor om 
-              TaxiKoll – fyll i formuläret så hör vi av oss snart.
+              Oavsett om du vill boka en demo, få en offert eller har frågor om
+              TaxiDrift fyll i formuläret så hör vi av oss snart.
             </p>
 
             <div className="space-y-6">
@@ -96,7 +127,7 @@ export function ContactSection() {
                 </div>
                 <div>
                   <h4 className="font-semibold text-foreground">E-post</h4>
-                  <p className="text-muted-foreground">kontakt@taxikoll.se</p>
+                  <p className="text-muted-foreground">kontakt@TaxiDrift.se</p>
                 </div>
               </div>
             </div>
@@ -104,11 +135,11 @@ export function ContactSection() {
 
           {/* Form */}
           <div className="bg-card rounded-2xl border border-border p-6 lg:p-8">
-            {formStatus === 'error' && (
+            {formStatus === "error" && (
               <div className="flex items-center gap-3 p-4 mb-6 bg-destructive/10 border border-destructive/20 rounded-lg">
                 <AlertCircle className="w-5 h-5 text-destructive" />
                 <p className="text-sm text-destructive">
-                  Något gick fel. Vänligen försök igen.
+                  {errorMessage}
                 </p>
               </div>
             )}
@@ -116,7 +147,10 @@ export function ContactSection() {
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
+                  <label
+                    htmlFor="name"
+                    className="block text-sm font-medium text-foreground mb-2"
+                  >
                     Namn *
                   </label>
                   <Input
@@ -129,7 +163,10 @@ export function ContactSection() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="company" className="block text-sm font-medium text-foreground mb-2">
+                  <label
+                    htmlFor="company"
+                    className="block text-sm font-medium text-foreground mb-2"
+                  >
                     Företag / Åkeri
                   </label>
                   <Input
@@ -144,7 +181,10 @@ export function ContactSection() {
 
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium text-foreground mb-2"
+                  >
                     E-post *
                   </label>
                   <Input
@@ -158,7 +198,10 @@ export function ContactSection() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
+                  <label
+                    htmlFor="phone"
+                    className="block text-sm font-medium text-foreground mb-2"
+                  >
                     Telefonnummer
                   </label>
                   <Input
@@ -173,7 +216,10 @@ export function ContactSection() {
               </div>
 
               <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="subject"
+                  className="block text-sm font-medium text-foreground mb-2"
+                >
                   Välj ärende *
                 </label>
                 <Select
@@ -196,7 +242,10 @@ export function ContactSection() {
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor="message"
+                  className="block text-sm font-medium text-foreground mb-2"
+                >
                   Meddelande *
                 </label>
                 <Textarea
@@ -215,12 +264,18 @@ export function ContactSection() {
                   id="consent"
                   checked={formData.consent}
                   onCheckedChange={(checked) =>
-                    setFormData((prev) => ({ ...prev, consent: checked === true }))
+                    setFormData((prev) => ({
+                      ...prev,
+                      consent: checked === true,
+                    }))
                   }
                   required
                 />
-                <label htmlFor="consent" className="text-sm text-muted-foreground cursor-pointer">
-                  Jag godkänner att TaxiKoll behandlar mina uppgifter enligt{' '}
+                <label
+                  htmlFor="consent"
+                  className="text-sm text-muted-foreground cursor-pointer"
+                >
+                  Jag godkänner att TaxiDrift behandlar mina uppgifter enligt{" "}
                   <a href="#" className="text-primary hover:underline">
                     integritetspolicyn
                   </a>

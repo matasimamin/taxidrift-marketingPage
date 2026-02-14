@@ -99,7 +99,7 @@ export function PricingSection() {
               </ul>
 
               <Button className="w-full" variant="secondary" asChild>
-                <a href="/login">
+                <a href="https://app.taxidrift.se/signup">
                   {plan.cta}
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </a>
@@ -189,7 +189,7 @@ export function PricingSection() {
                 variant={plan.popular ? 'secondary' : 'default'}
                 asChild
               >
-                <a href={plan.price === 'Offert' ? '#kontakt' : '/login'}>
+                <a href={plan.price === 'Offert' ? '#kontakt' : 'https://app.taxidrift.se/signup'}>
                   {plan.cta}
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </a>

@@ -1,17 +1,18 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { Menu, X, Car } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { useState, useEffect } from "react";
+import { Menu, X, Car } from "lucide-react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 const navLinks = [
-  { href: '#funktioner', label: 'Funktioner' },
-  { href: '#forare', label: 'För förare' },
-  { href: '#akerier', label: 'För åkerier' },
-  { href: '#dashboard', label: 'Dashboard' },
-  { href: '#priser', label: 'Priser' },
-  { href: '#faq', label: 'FAQ' },
-  { href: '#kontakt', label: 'Kontakt' },
+  { href: "#funktioner", label: "Funktioner" },
+  { href: "#forare", label: "För förare" },
+  { href: "#akerier", label: "För åkerier" },
+  { href: "#dashboard", label: "Dashboard" },
+  { href: "#priser", label: "Priser" },
+  { href: "#faq", label: "FAQ" },
+  { href: "#kontakt", label: "Kontakt" },
 ];
 
 export function Header() {
@@ -22,27 +23,26 @@ export function Header() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-background/95 backdrop-blur-lg border-b border-border shadow-sm'
-          : 'bg-transparent'
+          ? "bg-background/95 backdrop-blur-lg border-b border-border shadow-sm"
+          : "bg-transparent"
       }`}
     >
       <div className="section-container">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          <a href="#" className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
-              <Car className="w-5 h-5 text-primary-foreground" />
-            </div>
-            <span className="text-xl font-bold text-foreground">TaxiKoll</span>
-          </a>
+          <Link href="/" className="flex items-center gap-2">
+            <span className="text-xl font-bold tracking-tight text-foreground">
+              Taxi<span className="text-primary">Drift</span>
+            </span>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-8">
@@ -55,11 +55,17 @@ export function Header() {
 
           {/* CTA Buttons */}
           <div className="hidden lg:flex items-center gap-3">
-            <a href="#ladda-ner" className="nav-link">
+            {/* <a href="#ladda-ner" className="nav-link">
               Ladda ner appen
-            </a>
+            </a> */}
             <Button asChild>
-              <a href="/login">Logga in</a>
+              <a
+                href="https://app.taxidrift.se"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Logga in
+              </a>
             </Button>
           </div>
 
@@ -69,7 +75,11 @@ export function Header() {
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {isMobileMenuOpen ? (
+              <X className="w-6 h-6" />
+            ) : (
+              <Menu className="w-6 h-6" />
+            )}
           </button>
         </div>
 
@@ -96,7 +106,13 @@ export function Header() {
                   Ladda ner appen
                 </a>
                 <Button asChild className="w-full">
-                  <a href="/login">Logga in</a>
+                  <a
+                    href="https://app.taxidrift.se"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Logga in
+                  </a>
                 </Button>
               </div>
             </nav>

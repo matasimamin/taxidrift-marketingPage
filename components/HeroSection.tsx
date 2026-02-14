@@ -1,10 +1,17 @@
-import { ArrowRight, Shield, FileSpreadsheet, Bell, CheckCircle } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import {
+  ArrowRight,
+  Shield,
+  FileSpreadsheet,
+  Bell,
+  CheckCircle,
+  ChevronRight,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const trustBadges = [
-  { icon: Shield, label: 'GDPR-anpassat' },
-  { icon: FileSpreadsheet, label: 'Export till Excel' },
-  { icon: Bell, label: 'Besiktningsnotiser' },
+  { icon: Shield, label: "GDPR-anpassat" },
+  { icon: FileSpreadsheet, label: "Export till Excel" },
+  { icon: Bell, label: "Besiktningsnotiser" },
 ];
 
 export function HeroSection() {
@@ -13,7 +20,7 @@ export function HeroSection() {
       {/* Background gradient */}
       <div
         className="absolute inset-0 -z-10"
-        style={{ background: 'var(--hero-gradient)' }}
+        style={{ background: "var(--hero-gradient)" }}
       />
       <div className="hidden lg:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl -z-10" />
 
@@ -27,22 +34,28 @@ export function HeroSection() {
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-4 lg:mb-6 animate-slide-up">
-              Enklare skiftrapportering och{' '}
-              <span className="gradient-text">fordonskontroll</span>
+              Digitalisera hela{" "}
+              <span className="gradient-text">taxi och åkeriverksamheten</span>
             </h1>
 
             <p className="text-base lg:text-xl text-muted-foreground mb-6 lg:mb-8 max-w-xl mx-auto lg:mx-0 animate-slide-up stagger-1">
-              Förare rapporterar arbetspass direkt i appen. Åkerier får automatiska påminnelser.
+              Taxidrift samlar tidsrapportering, schemaläggning, ersättningar
+              och fordonshantering i ett verktyg så att förare, administratörer
+              och trafikledare jobbar mot samma data utan pappersarbete.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 lg:gap-4 justify-center lg:justify-start mb-6 lg:mb-10 animate-slide-up stagger-2">
               <Button size="lg" asChild className="text-base px-6 lg:px-8">
-                <a href="/login">
-                  Logga in
-                  <ArrowRight className="ml-2 w-5 h-5" />
+                <a href="https://app.taxidrift.se/signup">
+                  Kom igång <ChevronRight className="h-4 w-4" />
                 </a>
               </Button>
-              <Button size="lg" variant="outline" asChild className="text-base px-6 lg:px-8">
+              <Button
+                size="lg"
+                variant="outline"
+                asChild
+                className="text-base px-6 lg:px-8"
+              >
                 <a href="#kontakt">Boka demo</a>
               </Button>
             </div>

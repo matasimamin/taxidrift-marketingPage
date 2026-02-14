@@ -1,5 +1,5 @@
-import { Apple, Smartphone, QrCode } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Apple, Smartphone, QrCode } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export function DownloadSection() {
   return (
@@ -8,10 +8,10 @@ export function DownloadSection() {
         <div className="text-center mb-16">
           <span className="hero-badge mb-4">Ladda ner</span>
           <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4">
-            Hämta TaxiKoll-appen
+            Hämta TaxiDrift-appen
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Förare laddar ner appen för att rapportera arbetspass enkelt och 
+            Förare laddar ner appen för att rapportera arbetspass enkelt och
             snabbt. Tillgänglig för både iPhone och Android.
           </p>
         </div>
@@ -40,7 +40,9 @@ export function DownloadSection() {
               <div className="w-32 h-32 bg-muted rounded-xl flex items-center justify-center mb-2">
                 <QrCode className="w-16 h-16 text-muted-foreground" />
               </div>
-              <span className="text-xs text-muted-foreground">Skanna QR-kod</span>
+              <span className="text-xs text-muted-foreground">
+                Skanna QR-kod
+              </span>
             </div>
           </div>
 
@@ -67,16 +69,18 @@ export function DownloadSection() {
               <div className="w-32 h-32 bg-muted rounded-xl flex items-center justify-center mb-2">
                 <QrCode className="w-16 h-16 text-muted-foreground" />
               </div>
-              <span className="text-xs text-muted-foreground">Skanna QR-kod</span>
+              <span className="text-xs text-muted-foreground">
+                Skanna QR-kod
+              </span>
             </div>
           </div>
         </div>
 
         <p className="text-center text-sm text-muted-foreground mt-8">
-          Behöver du hjälp med installationen?{' '}
+          Behöver du hjälp med installationen?{" "}
           <a href="#kontakt" className="text-primary hover:underline">
             Kontakta oss
-          </a>{' '}
+          </a>{" "}
           så guidar vi dig.
         </p>
       </div>
