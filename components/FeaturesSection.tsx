@@ -5,7 +5,6 @@ import {
   CalendarClock,
   LayoutDashboard,
   FileSpreadsheet,
-  Shield,
   Bell,
   CalendarDays,
 } from "lucide-react";

@@ -1,11 +1,4 @@
-import {
-  Smartphone,
-  Clock,
-  History,
-  LogIn,
-  CheckCircle,
-  CalendarDays,
-} from "lucide-react";
+import { Clock, History, LogIn, CheckCircle, CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const benefits = [

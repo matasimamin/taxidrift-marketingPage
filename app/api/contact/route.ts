@@ -1,5 +1,8 @@
-import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
+import {
+  createTransport as createSmtpTransport,
+  type SimpleTransport,
+} from "@/lib/simple-smtp";
 
 const SUBJECT_LABELS: Record<string, string> = {
   demo: "Boka demo",
@@ -16,9 +19,9 @@ const requiredEnv = [
   "CONTACT_TO",
 ];
 
-let transporter = createTransport();
+let transporter = initTransport();
 
-function createTransport() {
+function initTransport(): SimpleTransport | null {
   const missing = requiredEnv.filter((key) => !process.env[key]);
 
   if (missing.length > 0) {
@@ -26,13 +29,15 @@ function createTransport() {
     return null;
   }
 
-  return nodemailer.createTransport({
-    host: process.env.EMAIL_HOST,
-    port: Number(process.env.EMAIL_PORT),
-    secure: Number(process.env.EMAIL_PORT) === 465,
+  const port = Number(process.env.EMAIL_PORT);
+
+  return createSmtpTransport({
+    host: process.env.EMAIL_HOST!,
+    port,
+    secure: port === 465,
     auth: {
-      user: process.env.EMAIL_USER,
-      pass: process.env.EMAIL_PASS,
+      user: process.env.EMAIL_USER!,
+      pass: process.env.EMAIL_PASS!,
     },
   });
 }
@@ -50,6 +55,9 @@ export async function POST(req: Request) {
   try {
     const data = (await req.json()) as Partial<ContactPayload>;
     const { name, email, subject, message } = data;
+    const fromAddress =
+      process.env.EMAIL_FROM || process.env.EMAIL_USER || "";
+    const toAddress = process.env.CONTACT_TO || process.env.EMAIL_USER || "";
 
     if (!name || !email || !subject || !message) {
       return NextResponse.json(
@@ -58,8 +66,16 @@ export async function POST(req: Request) {
       );
     }
 
+    if (!fromAddress || !toAddress) {
+      console.error("Missing contact email routing configuration");
+      return NextResponse.json(
+        { error: "Email service is not configured" },
+        { status: 500 },
+      );
+    }
+
     if (!transporter) {
-      transporter = createTransport();
+      transporter = initTransport();
     }
 
     if (!transporter) {
@@ -72,8 +88,8 @@ export async function POST(req: Request) {
     const subjectLabel = SUBJECT_LABELS[subject] ?? subject;
 
     await transporter.sendMail({
-      from: process.env.EMAIL_FROM ?? process.env.EMAIL_USER,
-      to: process.env.CONTACT_TO ?? process.env.EMAIL_USER,
+      from: fromAddress,
+      to: toAddress,
       replyTo: email,
       subject: `TaxiDrift kontakt: ${subjectLabel}`,
       text: formatPlainText({ ...data } as ContactPayload),
