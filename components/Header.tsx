@@ -35,7 +35,7 @@ export function Header() {
           : "bg-transparent"
       }`}
     >
-      <div className="section-container">
+      <div className="section-container bg-white">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">

@@ -34,7 +34,7 @@ export function HeroSection() {
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-4 lg:mb-6 animate-slide-up">
               Digitalisera hela{" "}
-              <span className="gradient-text">taxi och åkeriverksamheten</span>
+              <span className="gradient-text">Taxi och Åkeriverksamheten</span>
             </h1>
 
             <p className="text-base lg:text-xl text-muted-foreground mb-6 lg:mb-8 max-w-xl mx-auto lg:mx-0 animate-slide-up stagger-1">

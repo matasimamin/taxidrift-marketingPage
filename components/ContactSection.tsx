@@ -29,7 +29,9 @@ const createInitialFormState = () => ({
 export function ContactSection() {
   const [formStatus, setFormStatus] = useState<FormStatus>("idle");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("Ett fel uppstod. Försök igen senare.");
+  const [errorMessage, setErrorMessage] = useState(
+    "Ett fel uppstod. Försök igen senare.",
+  );
   const [formData, setFormData] = useState(createInitialFormState());
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -138,9 +140,7 @@ export function ContactSection() {
             {formStatus === "error" && (
               <div className="flex items-center gap-3 p-4 mb-6 bg-destructive/10 border border-destructive/20 rounded-lg">
                 <AlertCircle className="w-5 h-5 text-destructive" />
-                <p className="text-sm text-destructive">
-                  {errorMessage}
-                </p>
+                <p className="text-sm text-destructive">{errorMessage}</p>
               </div>
             )}
 
